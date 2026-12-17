@@ -1,3 +1,15 @@
+## [0.5.0] - 2026-12-17
+### Changed
+- Update symfony from 6.4 LTS to 7.4 LTS incl. dependencies
+- Update doctrine/orm from 2.x to 3.x and doctrine/dbal from 3.x to 4.x
+- Switch doctrine mapping and routing from annotations to PHP attributes
+- Update PHPUnit from 9.5 to 12.5 and PHPStan from 1.x to 2.x
+- Use symfony/runtime for bin/console
+- Update GitHub actions
+### Removed
+- doctrine/annotations, ocramius/package-versions, symfony/proxy-manager-bridge, symfony/phpunit-bridge
+- config/bootstrap.php and bin/phpunit
+
 ## [0.4.0] - 2024-10-04
 ### Added
 - GitHub actions pipeline for PHP 8.3

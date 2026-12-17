@@ -31,7 +31,7 @@ you prefer.
 To get Shorty up'n running follow these simple steps:
 
 - clone the repository
-- run composer install`
+- run `composer install`
 - change the `PUT_TOKEN` inside the .env file to something you prefer
 - change the `DELETE_TOKEN` inside the .env file to something you prefer
 - run `php bin/console doctrine:database:create` to create the database

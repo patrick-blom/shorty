@@ -26,7 +26,6 @@ class UriRepositoryTest extends WebTestCase
 
     /**
      * @throws \Doctrine\ORM\NonUniqueResultException
-     * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      */
     public function testNewEntityCanBeSavedThroughRepository(): void
@@ -53,7 +52,6 @@ class UriRepositoryTest extends WebTestCase
 
     /**
      * @throws \Doctrine\ORM\NonUniqueResultException
-     * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      */
     public function testUriCanBeFoundByShortCode(): void
@@ -73,7 +71,6 @@ class UriRepositoryTest extends WebTestCase
     }
 
     /**
-     * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      */
     private function createDemoRecord(): void
@@ -93,7 +90,6 @@ class UriRepositoryTest extends WebTestCase
 
     /**
      * @throws \Doctrine\ORM\NonUniqueResultException
-     * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      */
     public function testUriCanBeFoundByUrlHash(): void

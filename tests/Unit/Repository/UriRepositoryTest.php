@@ -7,7 +7,7 @@ use App\Repository\UriRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\Exception\EntityManagerClosed;
 use PHPUnit\Framework\TestCase;
 
 class UriRepositoryTest extends TestCase
@@ -86,35 +86,29 @@ class UriRepositoryTest extends TestCase
      */
     protected function setUp(): void
     {
-        $metadataMock = $this->createMock(ClassMetadata::class);
+        $metadataMock = new ClassMetadata(Uri::class);
 
-        $entityManagerMock = $this->createMock(EntityManager::class);
-        $entityManagerMock->expects($this->any())
-                          ->method('getClassMetadata')
+        $entityManagerMock = $this->createStub(EntityManager::class);
+        $entityManagerMock->method('getClassMetadata')
                           ->willReturn($metadataMock);
 
-        $this->managerRegistryMock = $this->createMock(ManagerRegistry::class);
-        $this->managerRegistryMock->expects($this->any())
-                                  ->method('getManagerForClass')
+        $this->managerRegistryMock = $this->createStub(ManagerRegistry::class);
+        $this->managerRegistryMock->method('getManagerForClass')
                                   ->willReturn($entityManagerMock);
 
-        $entityManagerBrokenMock = $this->createMock(EntityManager::class);
-        $entityManagerBrokenMock->expects($this->any())
-                                ->method('getClassMetadata')
+        $entityManagerBrokenMock = $this->createStub(EntityManager::class);
+        $entityManagerBrokenMock->method('getClassMetadata')
                                 ->willReturn($metadataMock);
 
-        $entityManagerBrokenMock->expects($this->any())
-                                ->method('flush')
-                                ->willThrowException(new ORMException('Kwaboom'));
+        $entityManagerBrokenMock->method('flush')
+                                ->willThrowException(EntityManagerClosed::create());
 
-        $entityManagerBrokenMock->expects($this->any())
-                                ->method('persist')
-                                ->willThrowException(new ORMException('Kwaboom'));
+        $entityManagerBrokenMock->method('persist')
+                                ->willThrowException(EntityManagerClosed::create());
 
-        $this->managerRegistryBrokenMock = $this->createMock(ManagerRegistry::class);
+        $this->managerRegistryBrokenMock = $this->createStub(ManagerRegistry::class);
 
-        $this->managerRegistryBrokenMock->expects($this->any())
-                                        ->method('getManagerForClass')
+        $this->managerRegistryBrokenMock->method('getManagerForClass')
                                         ->willReturn($entityManagerBrokenMock);
     }
 }

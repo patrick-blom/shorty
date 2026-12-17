@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DoctrineMigrations;
 
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
@@ -21,7 +22,7 @@ final class Version20190721184250 extends AbstractMigration
     {
         // this up() migration is auto-generated, please modify it to your needs
         $this->abortIf(
-            $this->connection->getDatabasePlatform()->getName() !== 'sqlite',
+            !$this->connection->getDatabasePlatform() instanceof SQLitePlatform,
             'Migration can only be executed safely on \'sqlite\'.'
         );
 
@@ -40,7 +41,7 @@ final class Version20190721184250 extends AbstractMigration
     {
         // this down() migration is auto-generated, please modify it to your needs
         $this->abortIf(
-            $this->connection->getDatabasePlatform()->getName() !== 'sqlite',
+            !$this->connection->getDatabasePlatform() instanceof SQLitePlatform,
             'Migration can only be executed safely on \'sqlite\'.'
         );
 
