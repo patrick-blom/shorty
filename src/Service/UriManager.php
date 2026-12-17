@@ -65,13 +65,11 @@ final class UriManager
     /**
      * @param PutUriRequest $request
      *
-     * @return Uri|null
+     * @return Uri
      * @throws \Doctrine\ORM\NonUniqueResultException
-     * @throws \Doctrine\ORM\ORMException
-     * @throws \Doctrine\ORM\OptimisticLockException
      * @throws UriCouldNotBeSavedByUriManagerException
      */
-    public function putUri(PutUriRequest $request): ?Uri
+    public function putUri(PutUriRequest $request): Uri
     {
         $hash = sha1($request->getUrl());
 

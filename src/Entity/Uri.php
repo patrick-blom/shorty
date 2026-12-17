@@ -4,38 +4,29 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Repository\UriRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * @ORM\Entity(repositoryClass="App\Repository\UriRepository")
- * @ORM\Table( name="uri", indexes={
- *  @ORM\Index(name="create_idx", columns={"url_hash"}),
- *  @ORM\Index(name="read_idx", columns={"short_code"})
- * })
- */
+#[ORM\Entity(repositoryClass: UriRepository::class)]
+#[ORM\Table(name: 'uri')]
+#[ORM\Index(name: 'create_idx', columns: ['url_hash'])]
+#[ORM\Index(name: 'read_idx', columns: ['short_code'])]
 class Uri
 {
-    /**
-     * @ORM\Id()
-     * @ORM\GeneratedValue()
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: Types::INTEGER)]
+    private ?int $id = null;
 
-    /**
-     * @ORM\Column(type="text")
-     */
-    private $OriginalUrl;
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $OriginalUrl = null;
 
-    /**
-     * @ORM\Column(type="string", length=8)
-     */
-    private $shortCode;
+    #[ORM\Column(type: Types::STRING, length: 8)]
+    private ?string $shortCode = null;
 
-    /**
-     * @ORM\Column(type="string", length=128)
-     */
-    private $UrlHash;
+    #[ORM\Column(type: Types::STRING, length: 128)]
+    private ?string $UrlHash = null;
 
     public function getId(): ?int
     {

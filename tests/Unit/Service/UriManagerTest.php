@@ -20,7 +20,7 @@ class UriManagerTest extends TestCase
     public function testUriManagerWillReturnDefaultUriByPassingRubbish(): void
     {
         $uriManager = new UriManager(
-            $this->createMock(UriRepository::class)
+            $this->createStub(UriRepository::class)
         );
         $this->assertInstanceOf(UriManager::class, $uriManager);
 
@@ -61,7 +61,7 @@ class UriManagerTest extends TestCase
     public function testUriManagerWillThrowAnExceptionIfUriCanNotBeSaved(): void
     {
         /** @var UriRepository $brokenUriRepository */
-        $brokenUriRepository = $this->createMock(UriRepository::class);
+        $brokenUriRepository = $this->createStub(UriRepository::class);
         $uriManager          = new UriManager($brokenUriRepository);
 
         $this->assertInstanceOf(UriManager::class, $uriManager);
@@ -78,7 +78,7 @@ class UriManagerTest extends TestCase
      */
     protected function setUp(): void
     {
-        $this->uriRepository = $this->createMock(UriRepository::class);
+        $this->uriRepository = $this->createStub(UriRepository::class);
 
         $uri = new Uri();
         $uri->setOriginalUrl('http://www.blabla.com');

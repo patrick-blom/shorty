@@ -6,14 +6,12 @@ namespace App\Repository;
 
 use App\Entity\Uri;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Exception\ManagerException;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method Uri|null find($id, $lockMode = null, $lockVersion = null)
- * @method Uri|null findOneBy(array $criteria, array $orderBy = null)
- * @method Uri[]    findAll()
- * @method Uri[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<Uri>
  */
 class UriRepository extends ServiceEntityRepository
 {
@@ -63,7 +61,7 @@ class UriRepository extends ServiceEntityRepository
             $manager = $this->getEntityManager();
             $manager->persist($entity);
             $manager->flush();
-        } catch (ORMException $exception) {
+        } catch (ORMException | ManagerException) {
             return false;
         }
 
@@ -81,7 +79,7 @@ class UriRepository extends ServiceEntityRepository
             $manager = $this->getEntityManager();
             $manager->remove($entity);
             $manager->flush();
-        } catch (ORMException $exception) {
+        } catch (ORMException | ManagerException) {
             return false;
         }
 
